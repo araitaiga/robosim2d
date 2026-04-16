@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "robosim2d"
+version = "0.1.0"
+description = "軽量2Dロボットシミュレーター"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.7.0",
+]
+dev = [
+    "pytest>=7.0.0",
+]
+all = [
+    "matplotlib>=3.7.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robosim2d"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-p", "no:launch_testing"]

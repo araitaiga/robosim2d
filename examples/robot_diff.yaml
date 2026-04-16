@@ -1,0 +1,11 @@
+kinematics: {name: 'diff'}
+shape: {name: 'circle', radius: 0.3}
+state: [5.0, 5.0, 0.0]
+vel_max: [3.0, 1.5708]
+sensors:
+  - type: 'lidar2d'
+    range_min: 0.1
+    range_max: 30.0
+    angle_range: 6.28318
+    number: 1081
+    noise: false
