@@ -356,4 +356,4 @@ def create_obstacle(shape: dict, state: list[float]) -> ObstacleBase:
             vertices=shape["vertices"],
         )
     else:
-        raise ValueError(f"未対応の障害物形状: {name}")
+        raise ValueError(f"Unsupported obstacle shape: {name}")

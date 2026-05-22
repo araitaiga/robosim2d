@@ -124,7 +124,7 @@ class Robot:
     def get_corners(self) -> np.ndarray:
         """ロボットの4隅の座標を取得（rectangle形状のみ）"""
         if self.shape_name != "rectangle":
-            raise ValueError("get_corners()はrectangle形状のみ対応")
+            raise ValueError("get_corners() is only supported for rectangle shape")
 
         length = self.shape_params.get("length", 1.0)
         width = self.shape_params.get("width", 1.0)
@@ -150,7 +150,7 @@ class Robot:
     ) -> np.ndarray:
         """最初のセンサーでLiDARスキャンを取得"""
         if not self.sensors:
-            raise RuntimeError("センサーが設定されていません")
+            raise RuntimeError("No sensors configured")
         return self.sensors[0].scan(
             self.x, self.y, self.yaw, edges, circles
         )

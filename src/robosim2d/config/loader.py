@@ -151,4 +151,4 @@ def _create_kinematics(kin_data: dict, shape_data: dict) -> Kinematics:
         wheelbase = shape_data.get("wheelbase", 2.5)
         return AckermannKinematics(wheelbase=wheelbase)
     else:
-        raise ValueError(f"未対応の運動学モデル: {name}")
+        raise ValueError(f"Unsupported kinematics model: {name}")
